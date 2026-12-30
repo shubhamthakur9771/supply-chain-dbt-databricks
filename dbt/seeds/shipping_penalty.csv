@@ -1,0 +1,5 @@
+shipping_mode,penalty_pct
+Standard Class,0.05
+Second Class,0.08
+First Class,0.12
+Same Day,0.20
