@@ -1,0 +1,20 @@
+relationship 7b62c98d-25e5-16d3-24d5-b2ae77ec4522
+	fromColumn: fact_order_items.order_date
+	toColumn: dim_date.date
+
+relationship f12f75d1-18be-c4ef-b967-484c34289323
+	fromColumn: fact_order_items.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship 58f85c27-b78e-754f-a43c-e0b02c7249da
+	fromColumn: fact_order_items.product_id
+	toColumn: dim_product.product_id
+
+relationship 39a84e07-b4fc-1abf-367e-3a90bd88c68a
+	fromColumn: fact_order_items.geography_key
+	toColumn: dim_geography.geography_key
+
+relationship 88189d6f-b05b-ecd8-e3d7-20c5e399a4b1
+	fromColumn: fact_order_items.shipping_mode
+	toColumn: dim_shipping.shipping_mode
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "P2 Supply Chain - Semantic Model"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7dcf4ecc-b7ef-20f5-4078-ddb9c038b67e"
+  }
+}

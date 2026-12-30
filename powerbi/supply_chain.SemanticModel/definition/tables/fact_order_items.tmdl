@@ -1,0 +1,212 @@
+table fact_order_items
+	lineageTag: 4aa25ff0-ccba-dd73-393a-fd7b7194b78e
+
+	column order_item_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b7a5a459-3e89-ec26-ccf8-22075ef51e26
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f9bfddc7-a618-daba-2366-321222444d46
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 946e6baa-090a-0bb0-779d-404a7d54b271
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column shipping_date
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: ad0e4389-c162-b5ab-2974-962846624490
+		summarizeBy: none
+		sourceColumn: shipping_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column customer_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 29565713-f47b-1d72-0d85-04bcb724d8ee
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fd381531-1e02-7081-644b-134d39ffbf9e
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_key
+		dataType: string
+		isHidden
+		lineageTag: d3bbeb01-3140-b978-9207-eb69a26cd211
+		summarizeBy: none
+		sourceColumn: geography_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_mode
+		dataType: string
+		lineageTag: 496ddd0c-08b3-656f-9111-d0b9955c0272
+		summarizeBy: none
+		sourceColumn: shipping_mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 6107be8d-f91c-7f18-eb37-dfdf7d525156
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_status
+		dataType: string
+		lineageTag: 25a57b4d-a65e-465c-32f1-c9b5fa4316aa
+		summarizeBy: none
+		sourceColumn: delivery_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_type
+		dataType: string
+		lineageTag: c25f4158-eed7-2dbd-4d93-633e84d4c2fd
+		summarizeBy: none
+		sourceColumn: payment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column late_delivery_flag
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6f15189b-ecd3-452a-5413-ddbad0a21353
+		summarizeBy: none
+		sourceColumn: late_delivery_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_actual
+		dataType: int64
+		isHidden
+		formatString: 0.0
+		lineageTag: ba828555-fecd-3568-2728-6379931e3d87
+		summarizeBy: none
+		sourceColumn: days_actual
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_scheduled
+		dataType: int64
+		isHidden
+		formatString: 0.0
+		lineageTag: 8f51856e-2037-369b-ac0e-2b878cee8111
+		summarizeBy: none
+		sourceColumn: days_scheduled
+
+		annotation SummarizationSetBy = Automatic
+
+	column delay_days
+		dataType: int64
+		isHidden
+		formatString: 0.0
+		lineageTag: a78b8d89-9e62-b533-3153-0334b5519b20
+		summarizeBy: none
+		sourceColumn: delay_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: af594df5-3358-4a15-493b-909dbfcfd0f4
+		summarizeBy: none
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_sales
+		dataType: double
+		isHidden
+		formatString: #,##0
+		lineageTag: fe1cd2d9-337d-a5ea-0489-c4c1b6c1d37a
+		summarizeBy: sum
+		sourceColumn: gross_sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount
+		dataType: double
+		isHidden
+		formatString: #,##0
+		lineageTag: 4887f907-205a-6526-23fd-fc785cd6d22a
+		summarizeBy: sum
+		sourceColumn: discount
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_sales
+		dataType: double
+		isHidden
+		formatString: #,##0
+		lineageTag: 66fabfc3-8245-3694-c089-74ccb05bfea9
+		summarizeBy: sum
+		sourceColumn: net_sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column profit
+		dataType: double
+		isHidden
+		formatString: #,##0
+		lineageTag: d6299627-787e-3e96-fb10-efa9ac351995
+		summarizeBy: sum
+		sourceColumn: profit
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_order_items = m
+		mode: import
+		source =
+				let
+					Source = Databricks.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog=null, Database=null, EnableAutomaticProxyDiscovery=null]),
+					Catalog = Source{[Name="supply_chain_dbt_databricks", Kind="Database"]}[Data],
+					Schema = Catalog{[Name="supply_chain", Kind="Schema"]}[Data],
+					TableData = Schema{[Name="fact_order_items", Kind="Table"]}[Data],
+					Typed = Table.TransformColumnTypes(TableData, {{"order_item_id", Int64.Type}, {"order_id", Int64.Type}, {"order_date", type date}, {"shipping_date", type date}, {"customer_id", Int64.Type}, {"product_id", Int64.Type}, {"geography_key", type text}, {"shipping_mode", type text}, {"order_status", type text}, {"delivery_status", type text}, {"payment_type", type text}, {"late_delivery_flag", Int64.Type}, {"days_actual", Int64.Type}, {"days_scheduled", Int64.Type}, {"delay_days", Int64.Type}, {"quantity", Int64.Type}, {"gross_sales", type number}, {"discount", type number}, {"net_sales", type number}, {"profit", type number}})
+				in
+					Typed
+
+	annotation PBI_ResultType = Table
+

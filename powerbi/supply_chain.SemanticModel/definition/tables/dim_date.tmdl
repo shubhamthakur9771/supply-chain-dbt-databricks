@@ -1,0 +1,67 @@
+table dim_date
+	lineageTag: 39aa9573-0907-fc94-dbb3-1b66e11ac77f
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 486b40fa-d072-f829-833e-3fca0cef8a65
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: a5b8613b-9d35-a15f-ba08-83d9e243ceac
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_no
+		dataType: int64
+		formatString: 0
+		lineageTag: 4df0a6e8-38cd-9c18-a655-72226ce559a0
+		summarizeBy: none
+		sourceColumn: month_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: string
+		lineageTag: ba7ab7f7-09fa-c42d-8a7b-af704bc843bd
+		summarizeBy: none
+		sourceColumn: year_month
+		sortByColumn: year_month_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month_no
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2a555108-031b-10a0-d29b-c1d2a481b826
+		summarizeBy: none
+		sourceColumn: year_month_no
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+					Source = Databricks.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog=null, Database=null, EnableAutomaticProxyDiscovery=null]),
+					Catalog = Source{[Name="supply_chain_dbt_databricks", Kind="Database"]}[Data],
+					Schema = Catalog{[Name="supply_chain", Kind="Schema"]}[Data],
+					TableData = Schema{[Name="dim_date", Kind="Table"]}[Data],
+					Typed = Table.TransformColumnTypes(TableData, {{"date", type date}, {"year", Int64.Type}, {"month_no", Int64.Type}, {"year_month", type text}, {"year_month_no", Int64.Type}})
+				in
+					Typed
+
+	annotation PBI_ResultType = Table
+

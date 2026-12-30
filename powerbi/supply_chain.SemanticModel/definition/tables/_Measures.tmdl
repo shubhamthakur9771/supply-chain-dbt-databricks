@@ -1,0 +1,166 @@
+table _Measures
+	lineageTag: 66032ea1-6fbc-19b4-4351-493c4c225760
+
+	measure 'Net Sales' = SUM ( fact_order_items[net_sales] )
+		formatString: #,##0
+		lineageTag: b60ccc06-a288-4f4e-ab34-85af4e6bfe72
+
+	measure 'Gross Sales' = SUM ( fact_order_items[gross_sales] )
+		formatString: #,##0
+		lineageTag: 676e935c-6928-b1ac-f3f5-a48d6ebde865
+
+	measure Discount = SUM ( fact_order_items[discount] )
+		formatString: #,##0
+		lineageTag: 3cb98280-ab2a-b826-06fb-04cdc15b144f
+
+	measure 'Discount %' = DIVIDE ( [Discount], [Gross Sales] )
+		formatString: 0.0%
+		lineageTag: 7f40656d-b8a2-2fe5-7d6b-598eca53d048
+
+	measure Profit = SUM ( fact_order_items[profit] )
+		formatString: #,##0
+		lineageTag: 89892946-7bb6-d222-2db3-3ea8ff60cdf2
+
+	measure 'Profit Margin %' = DIVIDE ( [Profit], [Net Sales] )
+		formatString: 0.0%
+		lineageTag: 92a82e68-9367-a078-e681-1f3d3c934fbb
+
+	measure Orders = DISTINCTCOUNT ( fact_order_items[order_id] )
+		formatString: #,##0
+		lineageTag: b9405075-f5f2-87e9-ca32-6944afb1c566
+
+	measure 'Order Lines' = COUNTROWS ( fact_order_items )
+		formatString: #,##0
+		lineageTag: 52236859-83fa-d82c-5a78-02546f1f013e
+
+	measure Units = SUM ( fact_order_items[quantity] )
+		formatString: #,##0
+		lineageTag: d2ad52c0-0bf4-1a57-f794-c96002c97685
+
+	measure Customers = DISTINCTCOUNT ( fact_order_items[customer_id] )
+		formatString: #,##0
+		lineageTag: 577f5117-2199-975d-adcd-a32eabefd46d
+
+	measure 'Avg Order Value' = DIVIDE ( [Net Sales], [Orders] )
+		formatString: #,##0
+		lineageTag: 3acb63d6-5830-5225-788c-00de4b1847ef
+
+	measure 'Late Lines' = CALCULATE ( [Order Lines], KEEPFILTERS ( fact_order_items[late_delivery_flag] = 1 ) )
+		formatString: #,##0
+		lineageTag: 4a74513c-b241-bdee-c06c-58ac1a590119
+
+	measure 'Late Delivery Rate %' = DIVIDE ( [Late Lines], [Order Lines] )
+		formatString: 0.0%
+		lineageTag: b853cef8-8d42-1d5a-0bfc-efb08269414a
+
+	measure 'Late Orders' = CALCULATE ( [Orders], KEEPFILTERS ( fact_order_items[late_delivery_flag] = 1 ) )
+		formatString: #,##0
+		lineageTag: 55daeefd-9b07-df55-3beb-21d9744fc58d
+
+	measure 'Sales at Risk' = CALCULATE ( [Net Sales], KEEPFILTERS ( fact_order_items[late_delivery_flag] = 1 ) )
+		formatString: #,##0
+		lineageTag: 34ff8e9d-ef7b-21ba-a0d6-6a0d1d807138
+
+	measure 'Sales at Risk %' = DIVIDE ( [Sales at Risk], [Net Sales] )
+		formatString: 0.0%
+		lineageTag: 2494d9d1-8f69-d79c-d91b-124a06965761
+
+	measure 'Estimated Penalty' = SUMX ( dim_shipping, dim_shipping[penalty_pct] * [Sales at Risk] )
+		formatString: #,##0
+		lineageTag: 7e086a04-8755-5280-0a47-df7afb73dca5
+
+	measure 'Avg Delay Days' = AVERAGE ( fact_order_items[delay_days] )
+		formatString: 0.00
+		lineageTag: 20b3d914-2971-baea-4c03-6f5f115a9935
+
+	measure 'Avg Actual Days' = AVERAGE ( fact_order_items[days_actual] )
+		formatString: 0.00
+		lineageTag: a52e7798-db0d-3351-0ec5-bc0304e3fa20
+
+	measure 'Avg Scheduled Days' = AVERAGE ( fact_order_items[days_scheduled] )
+		formatString: 0.00
+		lineageTag: d561a5ef-c64d-bde2-d19e-4694d0681a75
+
+	measure 'Cancelled Lines' = CALCULATE ( [Order Lines], KEEPFILTERS ( fact_order_items[delivery_status] = "Shipping canceled" ) )
+		formatString: #,##0
+		lineageTag: 8d297c0c-f762-aecf-a438-4d60d39a0014
+
+	measure 'Cancel Rate %' = DIVIDE ( [Cancelled Lines], [Order Lines] )
+		formatString: 0.0%
+		lineageTag: cbe5ac53-edb3-05af-3042-a6dbb0a3c6b5
+
+	measure 'Loss Lines' = CALCULATE ( [Order Lines], KEEPFILTERS ( fact_order_items[profit] < 0 ) )
+		formatString: #,##0
+		lineageTag: e32ce922-8a42-4aae-2680-c4af24e95417
+
+	measure 'Loss Amount' = - CALCULATE ( [Profit], KEEPFILTERS ( fact_order_items[profit] < 0 ) )
+		formatString: #,##0
+		lineageTag: 6ac087b6-cda6-656a-93e8-3e3277937cca
+
+	measure 'Net Sales PY' = CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+		formatString: #,##0
+		lineageTag: 5e035890-ea90-2ec5-5202-91ccdaba0595
+
+	measure 'YoY Growth %' = DIVIDE ( [Net Sales] - [Net Sales PY], [Net Sales PY] )
+		formatString: 0.0%
+		lineageTag: 0827032e-2b28-fc4e-e92c-b6455509cca2
+
+	measure 'Net Sales YTD' = TOTALYTD ( [Net Sales], dim_date[date] )
+		formatString: #,##0
+		lineageTag: a04ffaf7-b92e-a99d-dfe2-9b43d24c9533
+
+	measure 'On-Time Lines' = CALCULATE ( [Order Lines], KEEPFILTERS ( fact_order_items[late_delivery_flag] = 0 ) )
+		formatString: #,##0
+		lineageTag: 2e9a1fa5-0973-4e72-bd17-af9bd1bc3d6d
+
+	measure 'On-Time Rate %' = DIVIDE ( [On-Time Lines], [Order Lines] )
+		formatString: 0.0%
+		lineageTag: f0c0d168-f525-4c2c-8e5d-df9eb8afe955
+
+	measure 'Data Through' = MAX ( fact_order_items[order_date] )
+		formatString: yyyy-mm-dd
+		lineageTag: 2c267fe1-0a68-461f-bc58-1799c0251d67
+
+	measure 'Fact Rows' = [Order Lines]
+		formatString: #,##0
+		lineageTag: 8ba9b67a-bc81-4681-9138-a725f7d537d9
+
+	measure 'Product Count' = DISTINCTCOUNT ( fact_order_items[product_id] )
+		formatString: #,##0
+		lineageTag: 274c1aed-452e-4ed7-bda0-14ac204b4d57
+
+	measure 'Avg Discount per Line' = DIVIDE ( [Discount], [Order Lines] )
+		formatString: #,##0.00
+		lineageTag: c84813ba-37fb-48d0-a0f8-093232248f79
+
+	measure 'Cancelled Orders' = CALCULATE ( [Orders], KEEPFILTERS ( fact_order_items[delivery_status] = "Shipping canceled" ) )
+		formatString: #,##0
+		lineageTag: 6cc59347-cb4b-46cd-9ea4-1c9db9e209d2
+
+	measure 'Avg Quantity per Line' = DIVIDE ( [Units], [Order Lines] )
+		formatString: 0.00
+		lineageTag: 60c4926e-aaaa-4042-a036-077a74c384d0
+
+	measure 'Profit per Order' = DIVIDE ( [Profit], [Orders] )
+		formatString: #,##0
+		lineageTag: 2aa5dace-583a-44a6-949d-8b162d77afcb
+
+	column dummy
+		dataType: string
+		isHidden
+		lineageTag: 275876e3-4cf6-09db-118f-3d84b799a790
+		summarizeBy: none
+		sourceColumn: dummy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [dummy = text], {})
+				in
+					Source
+
+	annotation PBI_ResultType = Table
+

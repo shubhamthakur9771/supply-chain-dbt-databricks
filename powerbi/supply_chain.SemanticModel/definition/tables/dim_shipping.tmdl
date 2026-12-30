@@ -1,0 +1,35 @@
+table dim_shipping
+	lineageTag: fe36e254-1892-6db3-28c0-aa176240c904
+
+	column shipping_mode
+		dataType: string
+		isKey
+		lineageTag: 04262025-7ed5-a14a-c732-c42657b437d6
+		summarizeBy: none
+		sourceColumn: shipping_mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column penalty_pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 0bd64eb8-beb8-a41b-1add-13084e86d95d
+		summarizeBy: none
+		sourceColumn: penalty_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_shipping = m
+		mode: import
+		source =
+				let
+					Source = Databricks.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog=null, Database=null, EnableAutomaticProxyDiscovery=null]),
+					Catalog = Source{[Name="supply_chain_dbt_databricks", Kind="Database"]}[Data],
+					Schema = Catalog{[Name="supply_chain", Kind="Schema"]}[Data],
+					TableData = Schema{[Name="dim_shipping", Kind="Table"]}[Data],
+					Typed = Table.TransformColumnTypes(TableData, {{"shipping_mode", type text}, {"penalty_pct", type number}})
+				in
+					Typed
+
+	annotation PBI_ResultType = Table
+

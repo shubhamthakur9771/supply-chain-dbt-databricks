@@ -1,0 +1,10 @@
+expression DatabricksHost = "REPLACE_WITH_DATABRICKS_HOST" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text]
+	lineageTag: 19b0b486-322b-41cb-945d-1fdd3b1fc40c
+
+	annotation PBI_ResultType = Text
+
+expression DatabricksHttpPath = "REPLACE_WITH_HTTP_PATH" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text]
+	lineageTag: 59d46c85-8466-736f-614d-845c4ef7eb1a
+
+	annotation PBI_ResultType = Text
+

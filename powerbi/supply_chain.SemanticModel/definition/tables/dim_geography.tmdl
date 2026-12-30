@@ -1,0 +1,51 @@
+table dim_geography
+	lineageTag: 9342f7b0-5467-04fc-3317-f27d333b6e3f
+
+	column geography_key
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 52574ccf-8625-6bc3-2327-fd4eaff3cb7f
+		summarizeBy: none
+		sourceColumn: geography_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column market
+		dataType: string
+		lineageTag: 569e5328-fc21-af82-5277-b5eb2f1fbd41
+		summarizeBy: none
+		sourceColumn: market
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_region
+		dataType: string
+		lineageTag: a8305647-070a-56e7-251a-fb7aad947429
+		summarizeBy: none
+		sourceColumn: order_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_country
+		dataType: string
+		lineageTag: 31e1790c-0062-044a-f937-fdecaeaa29e7
+		summarizeBy: none
+		sourceColumn: order_country
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_geography = m
+		mode: import
+		source =
+				let
+					Source = Databricks.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog=null, Database=null, EnableAutomaticProxyDiscovery=null]),
+					Catalog = Source{[Name="supply_chain_dbt_databricks", Kind="Database"]}[Data],
+					Schema = Catalog{[Name="supply_chain", Kind="Schema"]}[Data],
+					TableData = Schema{[Name="dim_geography", Kind="Table"]}[Data],
+					Typed = Table.TransformColumnTypes(TableData, {{"geography_key", type text}, {"market", type text}, {"order_region", type text}, {"order_country", type text}})
+				in
+					Typed
+
+	annotation PBI_ResultType = Table
+

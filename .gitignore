@@ -25,4 +25,4 @@ target/
 logs/
 
 # macOS
-.DS_Store
+.DS_Storedbt/.user.yml

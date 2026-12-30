@@ -1,0 +1,51 @@
+table dim_product
+	lineageTag: da2a52fd-9c29-2383-e828-20a162e4d5cc
+
+	column product_id
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 367b8c76-dab6-55b3-d7b5-038c20c7c3f2
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: e54942e2-1ba6-ae97-e420-613ccb5b0435
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_name
+		dataType: string
+		lineageTag: bf4e6d74-16ca-434b-bd14-7a9c8c3e1a0a
+		summarizeBy: none
+		sourceColumn: category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column department_name
+		dataType: string
+		lineageTag: 56b2156c-6689-de05-fa17-e9c2127a20ae
+		summarizeBy: none
+		sourceColumn: department_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+					Source = Databricks.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog=null, Database=null, EnableAutomaticProxyDiscovery=null]),
+					Catalog = Source{[Name="supply_chain_dbt_databricks", Kind="Database"]}[Data],
+					Schema = Catalog{[Name="supply_chain", Kind="Schema"]}[Data],
+					TableData = Schema{[Name="dim_product", Kind="Table"]}[Data],
+					Typed = Table.TransformColumnTypes(TableData, {{"product_id", Int64.Type}, {"product_name", type text}, {"category_name", type text}, {"department_name", type text}})
+				in
+					Typed
+
+	annotation PBI_ResultType = Table
+
