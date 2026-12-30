@@ -176,7 +176,7 @@ The full dataset was split into 5 date partitions and loaded one by one:
 | Apr_2016 | 41,566 | 83,168 | ✅ loaded |
 | Dec_2016 | 42,032 | 125,200 | ✅ loaded |
 | Aug_2017 | 41,573 | 166,773 | ✅ loaded + Service refresh verified |
-| Jan_2018 | 13,746 | 180,519 | 🧪 kept aside as repeatable refresh test |
+| Jan_2018 | 13,746 | 180,519 | ✅ loaded + Service refresh verified |
 
 Expected final figures at full load: net sales ≈ **33.05M**,
 profit ≈ **3.97M**, late delivery rate ≈ **54.8%**.
