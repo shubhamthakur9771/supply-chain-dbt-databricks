@@ -26,3 +26,6 @@ logs/
 
 # macOS
 .DS_Storedbt/.user.yml
+
+.DS_Store
+dbt/.user.yml
