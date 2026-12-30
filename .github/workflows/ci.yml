@@ -1,0 +1,28 @@
+name: dbt-ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  parse:
+    runs-on: ubuntu-latest
+    env:
+      DATABRICKS_HOST: dummy
+      DATABRICKS_HTTP_PATH: dummy
+      DATABRICKS_TOKEN: dummy
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install project dependencies
+        run: uv sync
+
+      - name: Copy example profile
+        run: cp dbt/profiles.example.yml dbt/profiles.yml
+
+      - name: Check dbt project parses
+        run: uv run dbt parse --project-dir dbt --profiles-dir dbt
